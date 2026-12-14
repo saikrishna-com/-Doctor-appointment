@@ -19,8 +19,7 @@ services:
       - doctor-network
 
   backend:
-    build:
-      context: ./services/api
+    image: heysaikrishna/doctor-appointment-backend:${IMAGE_TAG:-latest}
     container_name: doctor-backend
     restart: unless-stopped
     environment:
@@ -38,8 +37,7 @@ services:
       - doctor-network
 
   frontend:
-    build:
-      context: ./services/web
+    image: heysaikrishna/doctor-appointment-frontend:${IMAGE_TAG:-latest}
     container_name: doctor-frontend
     restart: unless-stopped
     depends_on:
